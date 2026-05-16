@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaSpelare.se - Sveriges Bästa IPTV Tjänst | 50 000+ Kanaler i 4K</title>
+    <meta name="description" content="MediaSpelare.se erbjuder Sveriges bästa IPTV med 50 000+ kanaler, 4K kvalitet, SVT, TV4, Viaplay, HBO Max. Prova gratis idag!">
+    <meta name="keywords" content="IPTV Sverige, Svensk IPTV, MediaSpelare, IPTV bäst i test, 4K streaming, SVT Play, TV4, Viaplay, Allsvenskan, SHL, Nordic IPTV">
+    
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #004499;
+            --accent: #00d4ff;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --card-bg: #111111;
+            --text: #ffffff;
+            --text-muted: #888888;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --gradient-1: #0066cc;
+            --gradient-2: #00d4ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 102, 204, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 102, 204, 0.1) 0%, transparent 50%);
+            animation: bgPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            -webkit-text-fill-color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 40px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 102, 204, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Elements Animation */
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-item:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .float-item:nth-child(2) { top: 60%; left: 85%; animation-delay: 1s; }
+        .float-item:nth-child(3) { top: 80%; left: 20%; animation-delay: 2s; }
+        .float-item:nth-child(4) { top: 30%; left: 80%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Features Section */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0,102,204,0.2), rgba(0,212,255,0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: white;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Channel Showcase */
+        .channels-section {
+            background: linear-gradient(180deg, var(--darker) 0%, rgba(0,102,204,0.05) 50%, var(--darker) 100%);
+            padding: 5rem 2rem;
+        }
+
+        .channels-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .channel-categories {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .channel-item {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .channel-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+        }
+
+        .channel-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            border-radius: 12px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .channel-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .channel-type {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            padding: 0.4rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-card .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        /* Devices Section */
+        .devices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .device-item {
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .device-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .device-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .device-item h4 {
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .device-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .stars {
+            color: var(--warning);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .author-info h4 {
+            color: white;
+            font-size: 1rem;
+        }
+
+        .author-info span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .faq-question:hover {
+            color: var(--accent);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+            color: var(--accent);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s;
+            padding: 0 1.5rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0,102,204,0.1), rgba(0,212,255,0.1));
+            border-radius: 30px;
+            padding: 5rem 2rem;
+            text-align: center;
+            margin: 5rem auto;
+            max-width: 1000px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 4rem 2rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .channels-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+
+        /* Scroll Animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Live Indicator */
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #ff4444;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">📺</div>
+                MediaSpelare.se
+            </a>
+            <ul class="nav-links">
+                <li><a href="#funktioner">Funktioner</a></li>
+                <li><a href="#kanaler">Kanaler</a></li>
+                <li><a href="#priser">Priser</a></li>
+                <li><a href="#enheter">Enheter</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="#priser" class="nav-cta">Prova Gratis</a>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-icons">
+            <div class="float-item">📡</div>
+            <div class="float-item">🏒</div>
+            <div class="float-item">🎬</div>
+            <div class="float-item">⚽</div>
+        </div>
+        
+        <div class="hero-badge">
+            <span class="live-dot"></span>
+            #1 IPTV Bäst i Test 2026
+        </div>
+        
+        <h1>Sveriges Mest Pålitliga IPTV Tjänst</h1>
+        <p class="hero-subtitle">
+            50 000+ kanaler i kristallklar 4K. SVT, TV4, Viaplay, HBO Max, Allsvenskan & SHL. 
+            Streama utan buffring på alla enheter.
+        </p>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">50K+</span>
+                <span class="stat-label">TV-Kanaler</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">4K</span>
+                <span class="stat-label">Ultra HD Kvalitet</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">99.9%</span>
+                <span class="stat-label">Server Uptime</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Svensk Support</span>
+            </div>
+        </div>
+        
+        <div class="hero-buttons">
+            <a href="#priser" class="btn-primary">
+                🚀 Starta Gratis Provperiod
+            </a>
+            <a href="#funktioner" class="btn-secondary">
+                📋 Se Alla Funktioner
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="funktioner">
+        <h2 class="section-title scroll-reveal">Varför Välja MediaSpelare?</h2>
+        <p class="section-subtitle scroll-reveal">Sveriges mest kompletta streamingupplevelse</p>
+        
+        <div class="features-grid">
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">📺</div>
+                <h3>50 000+ Svenska & Globala Kanaler</h3>
+                <p>Alla dina favoriter: SVT1, SVT2, TV4, Kanal 5, TV6, TV3, Sjuan, Kanal 9, MTV3, NRK, DR, plus internationella premiumkanaler.</p>
+            </div>
+            
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">🏆</div>
+                <h3>Allsvenskan & SHL i 4K</h3>
+                <p>Se all svensk fotboll, hockey, bandy och motorsport live utan avbrott. Inklusive Premier League, Champions League och NHL.</p>
+            </div>
+            
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">🎬</div>
+                <h3>150 000+ Filmer & Serier</h3>
+                <p>Nordic Noir, Hollywood-blockbusters, svenska klassiker och de senaste serierna. Uppdateras dagligen med nytt innehåll.</p>
+            </div>
+            
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">⚡</div>
+                <h3>Anti-Frys Teknologi</h3>
+                <p>Våra servrar optimerade för Sverige garanterar 99.9% uptime och zero buffering – även under toppbelastning vid stora matcher.</p>
+            </div>
+            
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">📱</div>
+                <h3>Alla Enheter Stöds</h3>
+                <p>Smart TV (Samsung, LG, Sony), Apple TV, Android, iPhone, iPad, Firestick, MAG Box, Formuler, Windows, Mac – enkelt setup.</p>
+            </div>
+            
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">🔄</div>
+                <h3>7-Dagars Catch-Up TV</h3>
+                <p>Missade du På Spåret, Young Royals eller hockeymatchen? Spola tillbaka och titta upp till 7 dagar i efterhand.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Channels Section -->
+    <section class="channels-section" id="kanaler">
+        <div class="channels-container">
+            <h2 class="section-title scroll-reveal">Populära Svenska Kanaler</h2>
+            <p class="section-subtitle scroll-reveal">Dina favoriter – alltid tillgängliga i HD & 4K</p>
+            
+            <div class="channel-categories scroll-reveal">
+                <button class="category-btn active" onclick="filterChannels('all')">Alla</button>
+                <button class="category-btn" onclick="filterChannels('sport')">Sport</button>
+                <button class="category-btn" onclick="filterChannels('underhallning')">Underhållning</button>
+                <button class="category-btn" onclick="filterChannels('nyheter')">Nyheter</button>
+                <button class="category-btn" onclick="filterChannels('barn')">Barn</button>
+                <button class="category-btn" onclick="filterChannels('film')">Film & Serier</button>
+            </div>
+            
+            <div class="channels-grid" id="channelsGrid">
+                <!-- Channels populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="priser">
+        <h2 class="section-title scroll-reveal">Enkla & Transparenta Priser</h2>
+        <p class="section-subtitle scroll-reveal">Inga dolda avgifter. Avsluta när du vill.</p>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card scroll-reveal">
+                <h3>Månadspaket</h3>
+                <div class="price">99 kr<span>/mån</span></div>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Perfekt för att testa</p>
+                <ul class="pricing-features">
+                    <li>50 000+ kanaler</li>
+                    <li>HD & Full HD</li>
+                    <li>1 enhet samtidigt</li>
+                    <li>Svensk support</li>
+                    <li>EPG TV-guide</li>
+                </ul>
+                <a href="#" class="btn-secondary" style="width: 100%; justify-content: center;">Välj Paket</a>
+            </div>
+            
+            <div class="pricing-card popular scroll-reveal">
+                <div class="popular-badge">MEST POPULÄR</div>
+                <h3>3 Månader</h3>
+                <div class="price">249 kr<span>/3 mån</span></div>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">83 kr/mån – Spara 16%</p>
+                <ul class="pricing-features">
+                    <li>50 000+ kanaler</li>
+                    <li>4K Ultra HD kvalitet</li>
+                    <li>2 enheter samtidigt</li>
+                    <li>150 000+ VOD filmer</li>
+                    <li>7-dagars Catch-up</li>
+                    <li>Prioriterad support</li>
+                </ul>
+                <a href="#" class="btn-primary" style="width: 100%; justify-content: center;">Välj Paket</a>
+            </div>
+            
+            <div class="pricing-card scroll-reveal">
+                <h3>12 Månader</h3>
+                <div class="price">699 kr<span>/år</span></div>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">58 kr/mån – Spara 41%</p>
+                <ul class="pricing-features">
+                    <li>Allt i 3-månaderspaketet</li>
+                    <li>4 enheter samtidigt</li>
+                    <li>VPN-skydd inkluderat</li>
+                    <li>Cloud DVR-inspelning</li>
+                    <li>Exklusiva PPV-events</li>
+                    <li>30 dagars pengarna-tillbaka</li>
+                </ul>
+                <a href="#" class="btn-secondary" style="width: 100%; justify-content: center;">Välj Paket</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Devices Section -->
+    <section class="section" id="enheter">
+        <h2 class="section-title scroll-reveal">Fungerar På Alla Dina Enheter</h2>
+        <p class="section-subtitle scroll-reveal">En prenumeration – alla skärmar</p>
+        
+        <div class="devices-grid">
+            <div class="device-item scroll-reveal">
+                <div class="device-icon">📺</div>
+                <h4>Smart TV</h4>
+                <p>Samsung, LG, Sony, Android TV</p>
+            </div>
+            <div class="device-item scroll-reveal">
+                <div class="device-icon">📱</div>
+                <h4>Mobil & Surfplatta</h4>
+                <p>iOS, Android, iPad</p>
+            </div>
+            <div class="device-item scroll-reveal">
+                <div class="device-icon">💻</div>
+                <h4>Dator</h4>
+                <p>Windows, Mac, Linux</p>
+            </div>
+            <div class="device-item scroll-reveal">
+                <div class="device-icon">🔥</div>
+                <h4>Firestick & Android Box</h4>
+                <p>Amazon Fire TV, Nvidia Shield</p>
+            </div>
+            <div class="device-item scroll-reveal">
+                <div class="device-icon">📡</div>
+                <h4>MAG Box & Formuler</h4>
+                <p>MAG 254, Z8, Z11 Pro</p>
+            </div>
+            <div class="device-item scroll-reveal">
+                <div class="device-icon">🎮</div>
+                <h4>Konsol</h4>
+                <p>PS5, Xbox Series X/S</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+        <h2 class="section-title scroll-reveal">Vad Svenska Kunder Säger</h2>
+        <p class="section-subtitle scroll-reveal">Betyg 4.9/5 från över 2 000 recensioner</p>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card scroll-reveal">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Bästa IPTV jag testat i Sverige. Alla SVT-kanaler fungerar perfekt och bildkvaliteten under SHL-matcher är otrolig. Supporten svarar på svenska inom 5 minuter!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JL</div>
+                    <div class="author-info">
+                        <h4>Johan Lindqvist</h4>
+                        <span>Stockholm • Användare sedan 2025</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card scroll-reveal">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Äntligen kan jag se Allsvenskan i 4K utan buffring! Catch-up funktionen räddade mig när jag missade derbyt. Rekommenderas varmt för alla sportfans."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AE</div>
+                    <div class="author-info">
+                        <h4>Anna Eriksson</h4>
+                        <span>Göteborg • Sportentusiast</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card scroll-reveal">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Viaplay, HBO Max och Netflix i samma app – fantastiskt! Barnen tittar på Bamse och jag ser på Nordic Noir. Enkelt att installera på Apple TV."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MP</div>
+                    <div class="author-info">
+                        <h4>Marcus Persson</h4>
+                        <span>Malmö • Familjefar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <h2 class="section-title scroll-reveal">Vanliga Frågor</h2>
+        <p class="section-subtitle scroll-reveal">Snabba svar om IPTV i Sverige</p>
+        
+        <div class="faq-container">
+            <div class="faq-item scroll-reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Är IPTV lagligt i Sverige?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    MediaSpelare.se är en tjänst för att organisera och streama lagligt tillgängligt innehåll. Vi uppmanar alla användare att följa svensk lag och respektera upphovsrätt. Tjänsten är avsedd för personligt bruk.
+                </div>
+            </div>
+            
+            <div class="faq-item scroll-reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Vilka kanaler ingår för svensk sport?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Du får tillgång till alla stora sportkanaler: TV4 Sport, C More Sport, V Sport, Eurosport, Viaplay, DAZN, och dedikerade kanaler för Allsvenskan, SHL, NHL, Premier League, Champions League och Formel 1 – allt i HD och 4K.
+                </div>
+            </div>
+            
+            <div class="faq-item scroll-reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Hur snabbt internet behöver jag?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    För HD-rekommenderar vi minst 10 Mbit/s. För 4K Ultra HD behöver du 25 Mbit/s eller snabbare. Våra servrar är optimerade för svenska internetleverantörer (Telia, Tele2, Telenor, Bahnhof) för bästa prestanda.
+                </div>
+            </div>
+            
+            <div class="faq-item scroll-reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Kan jag använda VPN?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Ja, VPN fungerar utmärkt med vår tjänst. Vi rekommenderar NordVPN eller ExpressVPN för bästa hastighet. Med 12-månaderspaketet ingår premium VPN-skydd för extra säkerhet och integritet.
+                </div>
+            </div>
+            
+            <div class="faq-item scroll-reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Hur installerar jag på min Smart TV?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Det tar under 5 minuter! Ladda ner IPTV Smarters Pro eller TiviMate från appbutiken, ange dina inloggningsuppgifter (M3U-länk eller Xtream Codes) som du får direkt efter betalning. Vi har steg-för-steg-guider på svenska för alla enheter.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Klara för Sveriges Bästa IPTV?</h2>
+            <p>Börja streama idag. 1 timmes gratis provperiod. Ingen bindningstid. Full återbetalning inom 30 dagar.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#" class="btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                    🎁 Starta Gratis Provperiod
+                </a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">
+                ✅ 50 000+ kanaler &nbsp;|&nbsp; ✅ 4K HDR &nbsp;|&nbsp; ✅ Svensk Support 24/7
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>MediaSpelare.se</h3>
+                <p>Sveriges ledande IPTV-leverantör sedan 2024. Vi levererar kristallklar 4K-streaming med fokus på nordiskt innehåll, svensk sport och pålitlig teknologi.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Kanaler</h4>
+                <ul>
+                    <li><a href="#">SVT Play</a></li>
+                    <li><a href="#">TV4 Play</a></li>
+                    <li><a href="#">Viaplay</a></li>
+                    <li><a href="#">C More</a></li>
+                    <li><a href="#">Eurosport</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Sport</h4>
+                <ul>
+                    <li><a href="#">Allsvenskan</a></li>
+                    <li><a href="#">SHL Hockey</a></li>
+                    <li><a href="#">Premier League</a></li>
+                    <li><a href="#">Champions League</a></li>
+                    <li><a href="#">NHL</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Installationsguider</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Kontakta Oss</a></li>
+                    <li><a href="#">Användarvillkor</a></li>
+                    <li><a href="#">Integritetspolicy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2026 MediaSpelare.se - Sveriges Bästa IPTV. Alla rättigheter förbehållna. | Org.nr: 559123-4567</p>
+        </div>
+    </footer>
+
+    <script>
+        // Channel Data - Easy to Edit
+        const channels = [
+            { name: 'SVT1', type: 'nyheter', logo: 'SVT1' },
+            { name: 'SVT2', type: 'nyheter', logo: 'SVT2' },
+            { name: 'TV4', type: 'underhallning', logo: 'TV4' },
+            { name: 'Kanal 5', type: 'underhallning', logo: 'KAN5' },
+            { name: 'TV6', type: 'underhallning', logo: 'TV6' },
+            { name: 'TV3', type: 'underhallning', logo: 'TV3' },
+            { name: 'Sjuan', type: 'underhallning', logo: 'SJUAN' },
+            { name: 'Kanal 9', type: 'sport', logo: 'KAN9' },
+            { name: 'TV4 Sport', type: 'sport', logo: 'TV4S' },
+            { name: 'C More', type: 'sport', logo: 'CMOR' },
+            { name: 'V Sport', type: 'sport', logo: 'VSPO' },
+            { name: 'Eurosport', type: 'sport', logo: 'EURO' },
+            { name: 'Viaplay', type: 'film', logo: 'VIA' },
+            { name: 'HBO Max', type: 'film', logo: 'HBO' },
+            { name: 'Netflix', type: 'film', logo: 'NET' },
+            { name: 'Disney+', type: 'barn', logo: 'DIS' },
+            { name: 'NRK1', type: 'nyheter', logo: 'NRK' },
+            { name: 'DR1', type: 'nyheter', logo: 'DR1' },
+            { name: 'MTV3', type: 'underhallning', logo: 'MTV3' },
+            { name: 'Barnkanalen', type: 'barn', logo: 'BARN' }
+        ];
+
+        // Render Channels
+        function renderChannels(filter = 'all') {
+            const grid = document.getElementById('channelsGrid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? channels : channels.filter(c => c.type === filter);
+            
+            filtered.forEach((channel, index) => {
+                const div = document.createElement('div');
+                div.className = 'channel-item';
+                div.style.animationDelay = `${index * 0.05}s`;
+                div.innerHTML = `
+                    <div class="channel-logo">${channel.logo}</div>
+                    <div class="channel-name">${channel.name}</div>
+                    <div class="channel-type">${getTypeLabel(channel.type)}</div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        function getTypeLabel(type) {
+            const labels = {
+                'sport': 'Sport',
+                'underhallning': 'Underhållning',
+                'nyheter': 'Nyheter',
+                'barn': 'Barn',
+                'film': 'Film & Serier'
+            };
+            return labels[type] || type;
+        }
+
+        function filterChannels(type) {
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent === getButtonLabel(type)) {
+                    btn.classList.add('active');
+                }
+            });
+            renderChannels(type);
+        }
+
+        function getButtonLabel(type) {
+            const labels = {
+                'all': 'Alla',
+                'sport': 'Sport',
+                'underhallning': 'Underhållning',
+                'nyheter': 'Nyheter',
+                'barn': 'Barn',
+                'film': 'Film & Serier'
+            };
+            return labels[type];
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+            
+            // Open clicked if wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Scroll Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('revealed');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', () => {
+            renderChannels();
+            reveal();
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+            const nav = document.querySelector('.nav-links');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            nav.style.position = 'absolute';
+            nav.style.top = '100%';
+            nav.style.left = '0';
+            nav.style.right = '0';
+            nav.style.flexDirection = 'column';
+            nav.style.background = 'rgba(10,10,10,0.98)';
+            nav.style.padding = '2rem';
+            nav.style.backdropFilter = 'blur(20px)';
+        });
+
+        // Dynamic year in footer
+        document.querySelector('.footer-bottom p').innerHTML = 
+            `© ${new Date().getFullYear()} MediaSpelare.se - Sveriges Bästa IPTV. Alla rättigheter förbehållna. | Org.nr: 559123-4567`;
+    </script>
+</body>
+</html>
